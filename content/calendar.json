@@ -2252,7 +2252,9 @@
       "https://raw.githubusercontent.com/osastdl/visual-versatility-post-images/main/vv-calm2-01.mp4"
     ],
     "facebook_id": "2839687363092510",
-    "last_error": "instagram: IG Reels container failed: {'error': {'message': 'The token has expired on Thursday, 03-Dec-26 09:58:56 PST. The current time is Saturday, 05-Dec-26 19:11:31 PST.', 'code': 190, 'type': 'OAuthException', 'fbtrace_id': 'A5UeJB7AVMOoMG7Rrjv40vE'}}"
+    "instagram_id": "18206037859376884",
+    "posted": true,
+    "posted_at": "2026-12-06T06:53:18.614740+00:00"
   },
   {
     "id": "vv-calm2-02",
@@ -2267,7 +2269,9 @@
       "https://raw.githubusercontent.com/osastdl/visual-versatility-post-images/main/vv-calm2-02.mp4"
     ],
     "facebook_id": "1022483947591662",
-    "last_error": "instagram: IG Reels container failed: {'error': {'message': 'The token has expired on Thursday, 03-Dec-26 09:58:56 PST. The current time is Saturday, 05-Dec-26 19:11:31 PST.', 'code': 190, 'type': 'OAuthException', 'fbtrace_id': 'ALDOsa_RzjIVsQqRf4uYz4p'}}"
+    "instagram_id": "18382729303211784",
+    "posted": true,
+    "posted_at": "2026-12-06T06:53:18.614740+00:00"
   },
   {
     "id": "vv-calm2-03",
@@ -2281,8 +2285,10 @@
     "images": [
       "https://raw.githubusercontent.com/osastdl/visual-versatility-post-images/main/vv-calm2-03.mp4"
     ],
-    "facebook_id": "1914957302826309",
-    "last_error": "instagram: IG Reels container failed: {'error': {'message': 'The token has expired on Thursday, 03-Dec-26 09:58:56 PST. The current time is Saturday, 05-Dec-26 19:11:31 PST.', 'code': 190, 'type': 'OAuthException', 'fbtrace_id': 'A0_VSwq9aPiKEIbDxD_tPl3'}}"
+    "facebook_id": "1742466707440789",
+    "instagram_id": "18226052191346609",
+    "posted": true,
+    "posted_at": "2026-12-06T06:53:18.614740+00:00"
   },
   {
     "id": "vv-calm2-04",
@@ -2296,8 +2302,10 @@
     "images": [
       "https://raw.githubusercontent.com/osastdl/visual-versatility-post-images/main/vv-calm2-04.mp4"
     ],
-    "facebook_id": "1843212240250709",
-    "last_error": "instagram: IG Reels container failed: {'error': {'message': 'The token has expired on Thursday, 03-Dec-26 09:58:56 PST. The current time is Saturday, 05-Dec-26 19:11:31 PST.', 'code': 190, 'type': 'OAuthException', 'fbtrace_id': 'AfvEVtZS309fu_sxiHq40_m'}}"
+    "facebook_id": "1686698852990417",
+    "instagram_id": "18088487597709717",
+    "posted": true,
+    "posted_at": "2026-12-06T06:53:18.614740+00:00"
   },
   {
     "id": "vv-calm2-05",
