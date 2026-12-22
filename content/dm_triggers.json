@@ -1,0 +1,16 @@
+{
+  "_comment": "Config for scripts/comment_to_dm.py. Edit freely without touching code. 'keywords' are matched as case-insensitive substrings against the comment text; the first rule that matches wins. {username} in dm_message is replaced with the commenter's IG handle.",
+  "enabled": true,
+  "public_ack_reply": true,
+  "default_ack_text": "Check your DMs! \ud83d\udce9",
+  "rules": [
+    {
+      "keywords": ["price", "pricing", "cost", "quote", "how much"],
+      "dm_message": "Hey {username}! Thanks for asking \ud83d\ude4c Our starter package is R1,950 all-in (domain + hosting + email, year 1 included). Want us to put together a quick quote for your business?"
+    },
+    {
+      "keywords": ["link", "info", "details", "website", "more info"],
+      "dm_message": "Hey {username}! Here's more on what we do: https://visualversatility.co.za \u2014 let us know if you've got any questions!"
+    }
+  ]
+}

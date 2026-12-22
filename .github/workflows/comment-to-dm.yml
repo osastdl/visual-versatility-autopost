@@ -1,0 +1,50 @@
+name: Comment-to-DM (auto-reply to trigger keywords with a DM)
+
+on:
+  schedule:
+    # Every 15 minutes -- intentionally much more frequent than the 3h
+    # generic-reply workflow, since the whole point of comment-to-DM is a
+    # near-instant DM after someone comments the trigger word. Still well
+    # inside Meta's 7-day private-reply window either way.
+    - cron: "*/15 * * * *"
+  workflow_dispatch: {} # lets you trigger a run manually from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  comment-to-dm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Run comment-to-DM script
+        id: dms
+        # Keep going on failure so the next step still saves any DMs that DID go out; the job is failed at the end.
+        continue-on-error: true
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python scripts/comment_to_dm.py
+
+      - name: Commit updated comment/DM logs
+        run: |
+          git config user.name "autopost-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add content/replied_comments.json content/dm_sent.json
+          git diff --staged --quiet || git commit -m "Record comment-to-DM activity [skip ci]"
+          git push
+
+      - name: Fail the run if the script failed (so GitHub emails you)
+        if: steps.dms.outcome == 'failure'
+        run: |
+          echo "::error::The script reported a failure (see the 'Run comment-to-DM script' step for the Meta error). Anything that succeeded was saved."
+          exit 1
