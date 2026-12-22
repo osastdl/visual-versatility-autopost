@@ -101,6 +101,23 @@ it uploads it and starts Instagram's processing, but can't wait around for it to
 can take minutes). This workflow checks in on any pending videos and publishes them + messages
 you on Telegram the moment they're ready.
 
+A fourth workflow, "Comment-to-DM," runs every 15 minutes: anyone who comments a configured
+trigger keyword (price, link, info, etc. — edit `content/dm_triggers.json` to change the
+keywords/wording, no code changes needed) under one of our own posts gets an automatic
+Instagram DM, plus an optional public "Check your DMs!" reply. It reuses the same 4 secrets.
+
+**Before this one will actually send DMs**, the Meta app needs two extra things it may not
+already have, on top of the 4 secrets above:
+- The `instagram_manage_comments` and `pages_messaging` permissions, with **Advanced Access**
+  (not just Standard Access) — these are what Meta's "private reply" API requires. If the app
+  only has Standard Access, this requires submitting the app for **Meta App Review** first; the
+  script will run and fail with a permissions error until that's approved.
+- Meta allows exactly **one** private reply per comment, and only within **7 days** of the
+  comment being posted — this workflow's 15-minute polling keeps it comfortably inside that
+  window, but if the workflow is paused for a while, older comments outside 7 days simply won't
+  get a DM (they'll still get skipped by `reply_comments.py` though, since both scripts share
+  the same "already handled" ledger).
+
 ## 6. Ongoing maintenance
 
 - Long-lived tokens expire after 60 days — repeat step 3's exchange periodically and update
